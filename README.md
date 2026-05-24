@@ -49,12 +49,6 @@ appendix-a-prd-templates/  付録A  PRD テンプレ集 (4 種類)
 
 - ccpm 本家: https://github.com/automazeio/ccpm
 
-## 書籍の購入
-
-書籍版 (Kindle / ペーパーバック) は Amazon にて発売中です。出版後に下記 URL を更新します。
-
-- Amazon: https://www.amazon.co.jp/dp/(ASIN 出版後追記)
-
 ## ライセンス
 
 MIT License ([LICENSE](./LICENSE) 参照)
