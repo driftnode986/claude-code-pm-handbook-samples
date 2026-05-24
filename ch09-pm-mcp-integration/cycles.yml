@@ -1,0 +1,9 @@
+cycles:
+  - linear: "Cycle 2026-W21"
+    github_milestone: "Sprint W21"
+    starts: "2026-05-19"
+    ends: "2026-05-30"
+  - linear: "Cycle 2026-W23"
+    github_milestone: "Sprint W23"
+    starts: "2026-06-02"
+    ends: "2026-06-13"

@@ -1,0 +1,12 @@
+# .github/settings.yml (Probot settings 等を使う場合)
+branches:
+  - name: main
+    protection:
+      required_pull_request_reviews:
+        required_approving_review_count: 1
+        dismiss_stale_reviews: true
+      required_status_checks:
+        strict: true
+        contexts: ["test", "lint"]
+      enforce_admins: true
+      restrictions: null

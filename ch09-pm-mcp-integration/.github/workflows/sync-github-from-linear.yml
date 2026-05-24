@@ -1,0 +1,14 @@
+name: Sync GitHub from Linear
+on:
+  repository_dispatch:
+    types: [linear_issue_created]
+jobs:
+  create_github_issue:
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm install -g @anthropic-ai/claude-code
+      - env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+        run: |
+          claude --headless -p "Linear Issue ${{ github.event.client_payload.linear_id }} の内容を取得し、対応する GitHub Issue を ${{ github.repository }} に作成してください。タイトル先頭に [LIN-XXX] を付け、本文末尾に Linear Issue URL を貼ってください。"

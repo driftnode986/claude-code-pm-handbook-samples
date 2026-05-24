@@ -1,0 +1,39 @@
+name: Bug Report
+description: バグ報告
+labels: ["pm:task", "bug"]
+body:
+  - type: input
+    id: title
+    attributes:
+      label: 一行サマリー
+      placeholder: "例: 月跨ぎ計算で 1 日ズレる"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 再現手順
+      description: 番号付きで書いてください
+      placeholder: |
+        1. /api/billing/calc に POST
+        2. month_start を月末の 23:59 にする
+        3. 翌月分として計算される
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 期待動作
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 実際の動作
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: 環境
+      placeholder: "例: API v2.3.1, Node 20.11"

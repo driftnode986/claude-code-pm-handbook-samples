@@ -1,0 +1,36 @@
+# Environment / secrets
+.env
+.env.local
+*.key
+*.secret
+credentials.json
+
+# Claude Code / ccpm runtime artifacts
+.claude/cache/
+.claude/logs/
+.claude/sessions/
+
+# Build / output
+output/
+dist/
+build/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Node (if examples need any deps in future)
+node_modules/
+
+# Python (auxiliary scripts)
+__pycache__/
+*.pyc
+.venv/
+venv/

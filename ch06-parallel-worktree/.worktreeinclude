@@ -1,0 +1,4 @@
+.env
+.env.local
+config/secrets.json
+.claude/.env

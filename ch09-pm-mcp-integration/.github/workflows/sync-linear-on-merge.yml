@@ -1,0 +1,15 @@
+name: Sync Linear on PR merge
+on:
+  pull_request:
+    types: [closed]
+jobs:
+  sync:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - run: npm install -g @anthropic-ai/claude-code
+      - env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
+        run: |
+          claude --headless -p "PR #${{ github.event.pull_request.number }} がマージされました。本文の 'Closes LIN-XXX' から Linear Issue ID を抽出し、Linear MCP で該当 Issue を Done に変更してください。"

@@ -1,0 +1,21 @@
+name: Daily Standup
+on:
+  schedule:
+    - cron: "0 0 * * 1-5"
+jobs:
+  standup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Claude Code
+        run: npm install -g @anthropic-ai/claude-code
+      - name: Generate and post standup
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SLACK_WEBHOOK: ${{ secrets.SLACK_WEBHOOK }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          OUTPUT=$(claude --headless -p "/pm:standup")
+          curl -X POST -H 'Content-type: application/json' \
+            --data "{\"text\": $(echo "$OUTPUT" | jq -Rs .)}" \
+            "$SLACK_WEBHOOK"

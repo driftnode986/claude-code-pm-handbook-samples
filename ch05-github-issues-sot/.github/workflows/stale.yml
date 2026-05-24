@@ -1,0 +1,21 @@
+name: Close stale issues
+on:
+  schedule:
+    - cron: '0 0 * * *'  # 毎日 00:00 UTC
+permissions:
+  issues: write
+  pull-requests: write
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/stale@v10
+        with:
+          days-before-stale: 60
+          days-before-close: 14
+          stale-issue-label: 'pm:stale'
+          exempt-issue-labels: 'pm:epic,pm:blocked,pm:long-term'
+          stale-issue-message: |
+            60 日間更新がないためこの Issue を stale とマークしました。
+            14 日以内にコメントがない場合は自動 close されます。
+            継続が必要な場合は `pm:long-term` ラベルを付けてください。
