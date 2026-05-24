@@ -5,10 +5,18 @@
 *.secret
 credentials.json
 
-# Claude Code / ccpm runtime artifacts
+# このリポジトリは本書のサンプルとして .claude/ 配下のファイル
+# (Subagents / Hooks / Skills / MCP 設定) を意図的に commit する。
+# グローバル ~/.gitignore_global で .claude/ が除外されている場合は
+# 以下の否定パターンで上書きする。
+!.claude/
+!.claude/**
+
+# Claude Code / ccpm runtime artifacts (キャッシュ等は引き続き除外)
 .claude/cache/
 .claude/logs/
 .claude/sessions/
+.claude/.env
 
 # Build / output
 output/
