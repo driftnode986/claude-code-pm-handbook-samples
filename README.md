@@ -1,6 +1,6 @@
 # claude-code-pm-handbook-samples
 
-『Claude Code プロジェクトマネジメント — チーム開発の進捗・タスク・仕様を AI に任せる実践ガイド』(牧野 誠) のサンプルコード集。
+『[Claude Code プロジェクトマネジメント — チーム開発の進捗・タスク・仕様を AI に任せる実践ガイド](https://www.amazon.co.jp/dp/B0H2SB2FD1)』(牧野 誠) のサンプルコード集。
 
 書籍内のすべての YAML / JSON / Bash / Markdown コード片はこのリポジトリで動作確認できます。各章ディレクトリの `README.md` に沿って読み進めてください。
 
